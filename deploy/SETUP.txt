@@ -12,7 +12,7 @@ export BASE_DOMAIN=example.com
 export ADMIN_EMAIL=you@example.com
 export APP_NAME=notes
 export APP_DISPLAY="Notes app"
-export GOWEB_IMAGE=ghcr.io/tewecske/goweb:REPLACE_WITH_COMMIT_SHA
+export GOWEB_IMAGE=ghcr.io/tewecske/goweb:sha-REPLACE_WITH_COMMIT_SHA
 export RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
 export TUNNEL_ID=00000000-0000-0000-0000-000000000000
 export CONTAINER_ENGINE=docker
@@ -215,7 +215,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:$APP_PORT/healthz
 
 # ===== UPDATE TO A NEW IMAGE =====
 # EDIT:
-export GOWEB_IMAGE=ghcr.io/tewecske/goweb:NEW_COMMIT_SHA
+export GOWEB_IMAGE=ghcr.io/tewecske/goweb:sha-NEW_COMMIT_SHA
 cd $HOME/goweb
 git pull
 deploy/run-provider.sh start $ENV_DIR/provider.env

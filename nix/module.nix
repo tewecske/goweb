@@ -83,7 +83,7 @@ in
     image = mkOption {
       type = types.nullOr types.str;
       default = null;
-      example = "ghcr.io/tewecske/goweb:0123456789abcdef0123456789abcdef01234567";
+      example = "ghcr.io/tewecske/goweb:sha-0123456789abcdef0123456789abcdef01234567";
       description = "goweb image for the provider and every client. Pin a commit tag.";
     };
 

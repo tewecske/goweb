@@ -241,7 +241,7 @@ One image serves every role: `GOWEB_AUTH_MODE` selects `provider`, `client`, or
 `local`. The `Dockerfile` builds a static binary into a distroless, non-root
 image of about 27 MB (templates, assets, translations, and migrations are
 embedded). CI builds it on every run and, on pushes to `master`, publishes
-`ghcr.io/<owner>/<repo>:<commit sha>` and `:latest`; pin the commit tag in
+`ghcr.io/<owner>/<repo>:sha-<commit sha>` and `:latest`; pin the commit tag in
 production. Hydra uses its official image (`oryd/hydra`, pinned in
 `deploy/run-hydra.sh`).
 

@@ -60,7 +60,7 @@ jobs:
 
   # Builds the image from the Dockerfile on every run, so a broken Dockerfile
   # fails the pull request. On pushes to master, after the other jobs pass, it
-  # publishes ghcr.io/<owner>/<repo>:<commit sha> and :latest. Deployments
+  # publishes ghcr.io/<owner>/<repo>:sha-<commit sha> and :latest. Deployments
   # should pin the commit tag. See docs/deployment.md.
   image:
     needs: [verify, sso-contract]

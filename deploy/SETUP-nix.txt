@@ -15,7 +15,7 @@ export ADMIN_EMAIL=you@example.com
 export APP_NAME=notes
 export APP_DISPLAY="Notes app"
 export APP_PORT=28081
-export GOWEB_TAG=REPLACE_WITH_COMMIT_SHA
+export GOWEB_TAG=sha-REPLACE_WITH_COMMIT_SHA
 export TUNNEL_ID=00000000-0000-0000-0000-000000000000
 export AGE_RECIPIENTS="age1workstationkey...,age1serverkey..."
 export RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -197,8 +197,8 @@ export APP_DB=goweb_$(echo $APP_NAME | tr - _)
 
 # ===== UPDATE TO A NEW IMAGE =====
 # EDIT:
-export GOWEB_TAG=NEW_COMMIT_SHA
+export GOWEB_TAG=sha-NEW_COMMIT_SHA
 cd $FLAKE_DIR
-sed -i "s#ghcr.io/tewecske/goweb:[0-9a-f]*#ghcr.io/tewecske/goweb:$GOWEB_TAG#" goweb.nix
+sed -i "s#ghcr.io/tewecske/goweb:[0-9a-z-]*#ghcr.io/tewecske/goweb:$GOWEB_TAG#" goweb.nix
 git add -A
 nixos-rebuild switch --flake .#$HOST --target-host $SERVER_HOST --sudo

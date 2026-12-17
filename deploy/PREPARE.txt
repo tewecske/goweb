@@ -23,7 +23,7 @@ cd $GOWEB_REPO
 git push origin master
 # GitHub > Actions > CI > wait until the "image" job is green
 # GitHub > Profile > Packages > goweb > Package settings > Change visibility > Public
-export GOWEB_TAG=$(git rev-parse HEAD)
+export GOWEB_TAG=sha-$(git rev-parse HEAD)
 echo ghcr.io/tewecske/goweb:$GOWEB_TAG
 # [server] verify the image can be pulled:
 # sudo podman pull ghcr.io/tewecske/goweb:<the tag printed above>
